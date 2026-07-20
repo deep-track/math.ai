@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from '../../hooks/useLanguage'
 import { getTranslation } from '../../utils/translations'
 
+const ALLOW_SIGNUPS = import.meta.env.VITE_ALLOW_SIGNUPS !== 'false'
+
 const LandingPage = () => {
   const language = useLanguage()
 
@@ -27,12 +29,16 @@ const LandingPage = () => {
             >
               {getTranslation('landingSignIn', language)}
             </Link>
-            <Link
-              to="/signup"
-              className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0b0f14] transition hover:bg-white/90"
-            >
-              {getTranslation('landingGetStarted', language)}
-            </Link>
+            {ALLOW_SIGNUPS ? (
+              <button
+                onClick={() => alert('New signups are currently not allowed')}
+                className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0b0f14] transition hover:bg-white/90"
+              >
+                {getTranslation('landingGetStarted', language)}
+              </button>
+            ) : (
+              <div className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-gray-400 select-none">{getTranslation('landingGetStarted', language)}</div>
+            )}
           </div>
         </header>
 
@@ -49,12 +55,16 @@ const LandingPage = () => {
               {getTranslation('landingHeroSubtitle', language)}
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link
-                to="/signup"
-                className="rounded-full bg-gradient-to-r from-[#00b876] to-[#008751] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/20 transition hover:translate-y-[-1px]"
-              >
-                {getTranslation('landingPrimaryCta', language)}
-              </Link>
+              {ALLOW_SIGNUPS ? (
+                <button
+                  onClick={() => alert('New signups are currently not allowed')}
+                  className="rounded-full bg-gradient-to-r from-[#00b876] to-[#008751] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/20 transition hover:translate-y-[-1px]"
+                >
+                  {getTranslation('landingPrimaryCta', language)}
+                </button>
+              ) : (
+                <div className="rounded-full bg-gradient-to-r from-[#00b876]/30 to-[#008751]/30 px-6 py-3 text-sm font-semibold text-white/60 select-none">{getTranslation('landingPrimaryCta', language)}</div>
+              )}
               <Link
                 to="/login"
                 className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white/80 transition hover:border-white/50 hover:text-white"
@@ -158,12 +168,16 @@ const LandingPage = () => {
               </p>
             </div>
             <div className="mt-6 flex flex-col gap-3">
-              <Link
-                to="/signup"
-                className="rounded-full bg-white px-5 py-3 text-center text-sm font-semibold text-[#0b0f14] transition hover:bg-white/90"
-              >
-                {getTranslation('landingPrimaryCta', language)}
-              </Link>
+              {ALLOW_SIGNUPS ? (
+                <button
+                  onClick={() => alert('New signups are currently not allowed')}
+                  className="rounded-full bg-white px-5 py-3 text-center text-sm font-semibold text-[#0b0f14] transition hover:bg-white/90"
+                >
+                  {getTranslation('landingPrimaryCta', language)}
+                </button>
+              ) : (
+                <div className="rounded-full bg-white/10 px-5 py-3 text-center text-sm font-semibold text-gray-400 select-none">{getTranslation('landingPrimaryCta', language)}</div>
+              )}
               <Link
                 to="/login"
                 className="rounded-full border border-white/20 px-5 py-3 text-center text-sm font-semibold text-white/80 transition hover:border-white/50 hover:text-white"

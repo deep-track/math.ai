@@ -3,6 +3,8 @@ import { useAuth0 } from '@auth0/auth0-react'
 import { useNavigate, useSearchParams, Link } from 'react-router-dom'
 import { storeManualSession } from '../../utils/manualAuth'
 
+const ALLOW_SIGNUPS = import.meta.env.VITE_ALLOW_SIGNUPS !== 'false'
+
 const SignInPage = () => {
   const { loginWithRedirect, isAuthenticated, isLoading } = useAuth0()
   const navigate = useNavigate()
@@ -210,7 +212,12 @@ const SignInPage = () => {
           {/* Footer */}
           <div className="bg-[#16191f] px-8 py-5 text-center border-t border-gray-700">
             <p className="text-sm text-gray-400">
-              Pas encore inscrit? <Link to="/signup" className="text-[#00b876] hover:text-[#00d488] font-bold transition-colors">Créer un compte</Link>
+              Pas encore inscrit? {' '}
+              {ALLOW_SIGNUPS ? (
+                <button onClick={() => alert('Les nouvelles inscriptions sont actuellement désactivées.')} className="text-[#00b876] hover:text-[#00d488] font-bold transition-colors">Créer un compte</button>
+              ) : (
+                <span className="text-gray-500">Inscriptions fermées</span>
+              )}
             </p>
             <div className="mt-3">
               <Link to="/" className="text-xs text-gray-400 hover:text-white transition-colors">

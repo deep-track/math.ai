@@ -3,6 +3,8 @@ import { useAuth0 } from '@auth0/auth0-react'
 import { useNavigate, Link } from 'react-router-dom'
 import { storeManualSession } from '../../utils/manualAuth'
 
+const ALLOW_SIGNUPS = import.meta.env.VITE_ALLOW_SIGNUPS !== 'false'
+
 const SignUpPage = () => {
   const { loginWithRedirect, isAuthenticated, isLoading } = useAuth0()
   const navigate = useNavigate()
@@ -134,6 +136,20 @@ const SignUpPage = () => {
     return (
       <div className="min-h-screen bg-gradient-to-br from-[#0A0A0A] via-[#1a1f2a] to-[#0a3d28] flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#008751]"></div>
+      </div>
+    )
+  }
+  if (!ALLOW_SIGNUPS) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#0A0A0A] via-[#1a1f2a] to-[#0a3d28] flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-[#1f2228] border border-gray-700 rounded-2xl p-8 text-center text-white">
+          <h2 className="text-2xl font-bold mb-4">Inscriptions désactivées</h2>
+          <p className="text-sm text-gray-300 mb-6">Les nouvelles inscriptions sont temporairement fermées.</p>
+          <div className="flex justify-center gap-3">
+            <Link to="/login" className="rounded-full bg-gradient-to-r from-[#008751] to-[#00b876] px-4 py-2 text-sm font-semibold">Se connecter</Link>
+            <Link to="/" className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white/80">Accueil</Link>
+          </div>
+        </div>
       </div>
     )
   }
